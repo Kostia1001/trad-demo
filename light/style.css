@@ -2164,6 +2164,40 @@ div.more > .card { scroll-snap-align: start; }
 .cs-list .lrow[aria-current="true"] { font-weight: 600; }
 #mycity.chosen span { color: var(--text); }
 
+/* навігація, етап 2 (28.11.2026): групи кабінету, «Профіль» гостя, блок «Категорії» в каталозі, «Як це працює» */
+.acct nav .gh, .pmenu .drop .gh { padding: 14px 12px 4px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.pmenu .drop .gh { padding-top: 10px; }
+.acct nav a small, .pmenu .drop a small { margin-left: auto; font-size: 13px; color: var(--text-2); }
+.pmenu .drop { max-height: calc(100vh - 96px); overflow-y: auto; }
+.page .group-h { margin: 22px 4px 8px; font: 600 13px/1.3 var(--ui); color: var(--text-2); }
+.gst { padding: 24px 4px 20px; }
+.gst h1 { font: 700 24px/1.25 var(--display); letter-spacing: -0.015em; }
+.gst p { margin: 8px 0 18px; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.fcats .cklist { display: grid; gap: 10px; margin: 4px 0 12px; }
+.fcats .ck { display: flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; }
+.fcats .ck input { width: 20px; height: 20px; accent-color: var(--hot-deep); }
+.fcats .textlink { font-size: 14px; font-weight: 600; color: var(--hot-ink); }
+.how { padding: 8px 16px 40px; max-width: 760px; }
+.how .htabs { display: flex; gap: 8px; margin: 6px 0 20px; }
+.how .steps { display: grid; gap: 12px; counter-reset: st; }
+.how .step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 16px; background: var(--card, #FFFEFC); box-shadow: 0 0 0 1px var(--line); }
+.how .step::before { counter-increment: st; content: counter(st); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--s1); font: 700 18px var(--display); }
+.how .step b { display: block; font: 700 18px/1.3 var(--display); }
+.how .step p { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.how .note { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+.how .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.how .acts .btn { flex: 1 1 220px; }
+.how .safe { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 16px; font-weight: 600; color: var(--hot-ink); }
+@media (min-width: 900px) { .how { padding: 8px 0 56px; margin: 0 auto; } }
+.acct nav a, .pmenu .drop a { min-height: 40px; height: auto; }
+.qflt .qcat { position: relative; }
+.qflt .qcat .qchip { gap: 6px; }
+.qflt .qcat .drop.mega { left: 0; right: auto; top: calc(100% + 8px); width: min(920px, calc(100vw - 64px)); padding: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 8px; z-index: 40; }
+.qflt .qcat.open > .drop.mega { display: grid; }
+.qflt .qcat .mega a[aria-current="page"] { color: var(--hot-ink); }
+@media (min-width: 900px) { .qflt { overflow: visible; } }
+.qflt .qcat { margin-right: 4px; padding-right: 12px; border-right: 1px solid var(--line); }
+
 /* ---- AI-студія: реклама для соцмереж із готового оголошення (рішення власника 22.11.2026, TRAD Everywhere з ТЗ).
    Сторінка studio.html (писана руками; ?item=bag, ?video=making|ready). Входи: кнопка в «Поділіться оголошенням» на кроці
    «Опубліковано» (build_ai.py), рядки в «Моїх оголошеннях» і сповіщення «Відео готове» (shop.js). Живий зразок шляху —

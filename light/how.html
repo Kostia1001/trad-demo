@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdfd">
+<title>TRAD — Як це працює</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=11282116">
+</head>
+<body class="wide has-bar keepbar">
+<header class="top">
+  <div class="top-row">
+    <a class="wordmark" href="home.html"><span class="hw"><span class="tagx">TRAD</span></span></a>
+    <nav class="desk" aria-label="Меню">
+      <a class="icon-btn" href="favorites.html" aria-label="Обране"><i data-lucide="heart"></i></a>
+      <a class="icon-btn" href="chat.html" aria-label="Чат"><i data-lucide="message-circle"></i><span class="dot"></span></a>
+      <a class="icon-btn" href="notifications.html" aria-label="Сповіщення"><i data-lucide="bell"></i></a>
+      <a class="icon-btn" href="profile.html" aria-label="Профіль"><i data-lucide="user"></i></a>
+      <a class="btn primary cta" href="create-ai.html"><i data-lucide="plus"></i>Додати оголошення</a>
+    </nav>
+  </div>
+  <form class="search" role="search" action="catalog.html">
+    <i data-lucide="search"></i>
+    <input type="search" placeholder="Що шукаєте?" aria-label="Пошук оголошень">
+    <a class="where" href="city.html"><i data-lucide="map-pin"></i>Вся Україна</a>
+  </form>
+</header>
+<div class="bar" style="padding-left:6px"><a class="x" href="home.html" aria-label="Назад"><i data-lucide="arrow-left"></i></a><h1>Як це працює</h1></div>
+<main class="how">
+  <div class="htabs opts" role="tablist"><button class="opt" type="button" role="tab" aria-pressed="true" data-how="buy">Купити</button><button class="opt" type="button" role="tab" aria-pressed="false" data-how="sell">Продати</button></div>
+  <ol class="steps" data-panel="buy"><li class="step"><div><b>Знайдіть річ</b><p>Скористайтеся пошуком або перегляньте розділи й виберіть своє місто.</p></div></li><li class="step"><div><b>Напишіть продавцю</b><p>У чаті TRAD або месенджері домовтеся про зустріч чи пересилання поштою.</p></div></li><li class="step"><div><b>Отримайте річ</b><p>Огляньте річ при зустрічі або отримайте її поштою й оплатіть напряму продавцю, як домовилися.</p></div></li><li class="step"><div><b>Залиште відгук</b><p>Після підтвердження угоди залиште відгук про продавця.</p></div></li></ol>
+  <ol class="steps" data-panel="sell" hidden><li class="step"><div><b>Сфотографуйте річ</b><p>AI заповнить оголошення за фото й зробить із них ролик.</p></div></li><li class="step"><div><b>Опублікуйте оголошення</b><p>Перевірте оголошення й опублікуйте його безкоштовно на 30 днів.</p></div></li><li class="step"><div><b>Домовтеся з покупцем</b><p>Відповідайте в чаті й домовтеся, як передати річ та отримати оплату.</p></div></li><li class="step"><div><b>Позначте річ як продану</b><p>Після угоди натисніть «Продано» й залиште відгук про покупця.</p></div></li></ol>
+  <p class="note" data-panel="sell" hidden>Оголошення можна підняти за плату, а в AI-студії — створити рекламу речі для соцмереж.</p>
+  <div class="acts" data-panel="buy"><a class="btn primary" href="catalog.html"><i data-lucide="search"></i>До каталогу</a><a class="btn ghost" href="create-ai.html">Додати оголошення</a></div>
+  <div class="acts" data-panel="sell" hidden><a class="btn primary" href="create-ai.html"><i data-lucide="plus"></i>Додати оголошення</a><a class="btn ghost" href="catalog.html">До каталогу</a></div>
+  <a class="safe" href="rules.html"><i data-lucide="shield-check"></i>Правила безпеки</a>
+</main>
+<footer class="site-foot">
+  <a href="rules.html">Правила</a><a href="terms.html">Умови використання</a><a href="privacy.html">Політика конфіденційності</a><a href="help.html">Допомога</a>
+  <span class="copy">TRAD · Зняв. Показав. Продав.</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/icons/lucide.min.js"></script>
+<script>
+  lucide.createIcons();
+  document.querySelectorAll("[data-how]").forEach(function (b) { b.addEventListener("click", function () {
+    document.querySelectorAll("[data-how]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    document.querySelectorAll("main.how [data-panel]").forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.how; });
+  }); });
+  if (new URLSearchParams(location.search).get("tab") === "sell") document.querySelector("[data-how=sell]").click();
+</script>
+<script src="shop.js?v=11282116"></script>
+</body>
+</html>

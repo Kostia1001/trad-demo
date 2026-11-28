@@ -94,7 +94,7 @@
   if (desk) {
     /* комп'ютер: поруч зі знаком — головні шляхи сайту */
     var wm = $('header.top .wordmark');
-    if (wm && !$('.topnav')) wm.after(el('<nav class="topnav" aria-label="Головне меню"><a href="help.html">Про TRAD</a></nav>'));
+    if (wm && !$('.topnav')) wm.after(el('<nav class="topnav" aria-label="Головне меню"><a href="how.html"' + (page === 'how.html' ? ' aria-current="page"' : '') + '>Про TRAD</a></nav>'));
     var prof = $('[aria-label="Профіль"]', desk);
     if (q.get('guest') === '1') {
       $$('.icon-btn', desk).forEach(function (b) { b.remove(); });
@@ -589,6 +589,19 @@
   /* ---------- нижнє меню на телефоні: їде разом зі сторінкою, а не «стрибає» ----------
      Гортаємо вниз — меню з'їжджає за край рівно настільки, наскільки прогорнули; гортаємо вгору — так само повертається.
      Зупинилися — плавно стає на місце (так поводиться меню на сайті OLX). Якщо людина просила менше руху, меню не рухається. */
+  /* нижнє меню є на всіх звичайних сторінках (план навігації, етап 2, 28.11.2026); без нього — потоки: створення, розмова, вхід, місто, пошук, оголошення */
+  var NAVADD = ['ai-studio.html', 'seller.html', 'help.html', 'how.html', 'rules.html', 'terms.html', 'privacy.html', 'security.html', 'contacts.html', 'profile-edit.html', 'promote.html', 'notify.html', 'verify.html'];
+  if (NAVADD.indexOf(page) >= 0 && !$('nav.tabs') && !wide.matches) {
+    document.body.appendChild(el('<nav class="tabs" aria-label="Головне меню"><a class="tab" href="home.html"><i data-lucide="house"></i>Головна</a><a class="tab" href="favorites.html"><i data-lucide="heart"></i>Обране</a>'
+      + '<a class="tab create" href="create-ai.html"><span class="plus"><i data-lucide="tag"></i></span>Створити</a><a class="tab" href="chat.html"><i data-lucide="message-circle"></i><span class="count num">2</span>Чат</a>'
+      + '<a class="tab" href="profile.html"><i data-lucide="user"></i>Профіль</a></nav>'));
+    document.body.classList.add('browse', 'navadd');
+  }
+  var PROFP = ['profile.html', 'my.html', 'notifications.html', 'favorites.html', 'ai-studio.html', 'studio.html', 'security.html', 'contacts.html', 'profile-edit.html', 'promote.html', 'notify.html', 'verify.html'];
+  if (PROFP.indexOf(page) >= 0) {
+    var ptab = $('nav.tabs a.tab[href="profile.html"]');
+    if (ptab) { $$('nav.tabs a.tab').forEach(function (t) { t.removeAttribute('aria-current'); }); ptab.setAttribute('aria-current', 'page'); }
+  }
   /* нижнє меню телефона: другий пункт — «Категорії» (обраний власником варіант меню); «Обране» лишається в профілі */
   (function () {
     var ft = $('nav.tabs a.tab[href="favorites.html"]');
@@ -927,6 +940,10 @@
       }
       var ob = $('#ownbar'), om = $('#omore');
       if (ob && om && !$('.pr-own')) om.before(el('<a class="pr-own" href="promote.html?item=jeans"><i data-lucide="arrow-up"></i>Просунути</a>'));
+      if (ob && om && !$('.ai-own')) {
+        if (window.matchMedia('(min-width: 1200px)').matches) om.before(el('<a class="pr-own ai-own" href="ai-studio.html?item=jeans"><i data-lucide="sparkles"></i>Реклама в AI-студії</a>'));
+        else { var osb = $('#osheet .sheet-body'); if (osb) osb.insertBefore(el('<a class="lrow ai-own" href="ai-studio.html?item=jeans"><i data-lucide="sparkles"></i><span class="t">Реклама в AI-студії</span></a>'), osb.firstChild); }
+      }
     }
 
     /* сторінка продавця: «Особу підтверджено», оцінка, вкладки «Оголошення / Відгуки» */
@@ -1250,5 +1267,65 @@
       });
     });
   }
+
+  /* ---------- Кабінет — один список (план навігації, етап 2, 28.11.2026). Меню під аватаром, бічне меню й «Профіль» телефона
+     будуються з одного переліку: ті самі назви й порядок. Групи — Codex (critique/codex/nav2-copy.txt). ---------- */
+  (function () {
+    var TOP = [['chat.html', 'message-circle', 'Чат', '2 нових', '2'], ['notifications.html', 'bell', 'Сповіщення', ''], ['favorites.html', 'heart', 'Обране', '4', '4']];
+    var GR = [
+      ['Продаж', [['my.html', 'layout-list', 'Мої оголошення', '3 активні', '3'], ['ai-studio.html', 'sparkles', 'AI-студія', '']]],
+      ['Профіль', [['seller.html?tab=reviews', 'star', 'Відгуки про мене', '4,8 · 12'], ['profile-edit.html', 'user-pen', 'Редагувати профіль', ''], ['verify.html', 'badge-check', 'Підтвердити особу', '']]],
+      ['Налаштування', [['contacts.html', 'send', 'Способи зв’язку', 'Telegram, Viber'], ['security.html', 'shield-check', 'Вхід і безпека', '']]],
+      ['Довідка', [['help.html', 'circle-help', 'Допомога', ''], ['rules.html', 'scroll-text', 'Правила', '']]]
+    ];
+    var LEGAL = [['terms.html', 'file-text', 'Умови використання', ''], ['privacy.html', 'lock', 'Політика конфіденційності', '']];
+    var here = page === 'studio.html' ? 'ai-studio.html' : page;
+    var cur = function (h) { return h.split('?')[0] === here ? ' aria-current="page"' : ''; };
+    var item = function (r) { return '<a href="' + r[0] + '"' + cur(r[0]) + '><i data-lucide="' + r[1] + '"></i>' + r[2] + (r[4] ? '<small class="num">' + r[4] + '</small>' : '') + '</a>'; };
+    var row = function (r) { return '<a class="lrow" href="' + r[0] + '"><i data-lucide="' + r[1] + '"></i><span class="t">' + r[2] + '</span>' + (r[3] ? '<span class="v num">' + r[3] + '</span>' : '') + '<i data-lucide="chevron-right"></i></a>'; };
+    var menu = TOP.map(item).join('') + GR.map(function (g) { return '<div class="gh">' + g[0] + '</div>' + g[1].map(item).join(''); }).join('') + '<hr><a href="login.html"><i data-lucide="log-out"></i>Вийти</a>';
+    var an = $('aside.acct nav');
+    if (an) an.innerHTML = '<a href="profile.html"' + cur('profile.html') + '><i data-lucide="user"></i>Профіль</a>' + menu;
+    var dr = $('#me .drop');
+    if (dr) { var who = $('.who', dr); dr.innerHTML = ''; if (who) dr.appendChild(who); dr.insertAdjacentHTML('beforeend', menu); }
+    if (page === 'profile.html') {
+      var pm = $('main.page');
+      if (pm && q.get('guest') === '1') {
+        $$('nav.tabs .count, header .dot').forEach(function (x) { x.hidden = true; x.style.display = 'none'; });
+        pm.innerHTML = '<div class="gst"><h1>Увійдіть до TRAD</h1><p>Увійдіть, щоб писати в чаті, зберігати обране й додавати оголошення.</p>'
+          + '<a class="btn primary wide" href="login.html?next=profile.html"><i data-lucide="log-in"></i>Увійти</a></div>'
+          + '<div class="group">' + [['how.html', 'compass', 'Як це працює', '']].concat(GR[3][1], LEGAL).map(row).join('') + '</div>';
+      } else if (pm) {
+        var keep = [].filter.call(pm.children, function (c) { return !c.classList.contains('group') && !(c.matches && c.matches('a.btn.ghost.wide[href="profile-edit.html"]')); });
+        var out = $('a.btn.ghost.wide[href="login.html"]', pm);
+        var html = '<div class="group">' + TOP.map(row).join('') + '</div>' + GR.map(function (g) {
+          return '<h2 class="group-h">' + g[0] + '</h2><div class="group">' + g[1].concat(g[0] === 'Довідка' ? LEGAL : []).map(row).join('') + '</div>'; }).join('');
+        pm.innerHTML = ''; keep.forEach(function (c) { pm.appendChild(c); });
+        if (out) out.insertAdjacentHTML('beforebegin', html); else pm.insertAdjacentHTML('beforeend', html);
+      }
+    }
+    /* каталог (компʼютер): «Усі категорії» першим у ряду швидких фільтрів — перехід в інший розділ без головної */
+    var qf = $('.qflt');
+    if (page === 'catalog.html' && qf && wide.matches && !$('.qcat', qf)) {
+      var curc = q.get('cat') || 'women';
+      var qc = el('<div class="ca qcat"><button class="qchip" type="button" aria-haspopup="true" aria-expanded="false"><i data-lucide="layout-grid"></i>Усі категорії<i data-lucide="chevron-down"></i></button><div class="drop mega" role="menu">'
+        + CATS.map(function (c) { return '<div class="mcol"><a class="all' + (c[1] === curc ? '" aria-current="page' : '') + '" href="catalog.html?cat=' + c[1] + '">' + c[0] + '</a>'
+          + c[3].map(function (n) { return '<a href="catalog.html?cat=' + c[1] + '&sub=' + encodeURIComponent(n) + '">' + n + '</a>'; }).join('') + '</div>'; }).join('') + '</div></div>');
+      qf.insertBefore(qc, qf.firstChild); holder(qc);
+    }
+    /* каталог (компʼютер): блок «Категорії» першим у лівій колонці — як на рисунку власника refs/trad-gpt-catalog-desk.png */
+    var sd = $('aside.side');
+    if (page === 'catalog.html' && sd && !$('.fcats', sd)) {
+      var cc = CATS.filter(function (c) { return c[1] === (q.get('cat') || 'women'); })[0] || CATS[0], picked = q.get('sub');
+      var fc = el('<div class="fgroup fcats"><span class="lbl">Категорії</span><div class="cklist">' + cc[3].map(function (n) {
+        return '<label class="ck"><input type="checkbox"' + (n === picked ? ' checked' : '') + '><span>' + n + '</span></label>'; }).join('')
+        + '</div><a class="textlink" href="category.html?browse=1">Усі категорії</a></div>');
+      var h2 = $('h2', sd); if (h2) h2.after(fc); else sd.insertBefore(fc, sd.firstChild);
+      $$('input', fc).forEach(function (cb) { cb.addEventListener('change', function () {
+        var n = cb.nextElementSibling.textContent;
+        $$('nav.chips a, nav.chips button').forEach(function (ch) { if (ch.textContent.trim() === n) ch.click(); });
+      }); });
+    }
+  })();
   icons();
 })();
