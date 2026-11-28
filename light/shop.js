@@ -430,16 +430,27 @@
       }, { passive: true });
     }
     if (gallery) {
-      var pz = el('<div class="pzoom" hidden><button class="round" type="button" aria-label="Закрити"><i data-lucide="x"></i></button><img alt=""></div>');
+      /* перегляд на весь екран: фото гортаються пальцем, лічильник, «×», Esc; на компʼютері — стрілки (на сайті сюди ж і ролик) */
+      var pslides = $$('.slide', gallery).filter(function (sl) { return !$('.play', sl) && $('img', sl); });   /* перший кадр — відео, його вмикає своя кнопка */
+      var pz = el('<div class="pzoom" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Фото на весь екран"><div class="pz-track">'
+        + pslides.map(function (sl) { return '<div class="pz-slide"><img src="' + $('img', sl).getAttribute('src') + '" alt=""></div>'; }).join('') + '</div>'
+        + '<button class="round pz-x" type="button" aria-label="Закрити"><i data-lucide="x"></i></button><span class="gcount num pz-n"></span>'
+        + '<button class="garrow prev" type="button" aria-label="Попереднє"><i data-lucide="chevron-left"></i></button>'
+        + '<button class="garrow next" type="button" aria-label="Наступне"><i data-lucide="chevron-right"></i></button></div>');
       document.body.appendChild(pz);
-      var pzoff = function () { pz.hidden = true; };
-      pz.addEventListener('click', pzoff);
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pzoff(); });
-      $$('.slide', gallery).forEach(function (sl) {
-        if ($('.play', sl)) return;                 /* перший кадр — відео, його вмикає своя кнопка */
-        var im = $('img', sl); if (!im) return;
-        im.style.cursor = 'zoom-in';
-        im.addEventListener('click', function () { $('img', pz).src = im.getAttribute('src'); pz.hidden = false; });
+      var ptrack = $('.pz-track', pz), pcur = 0;
+      var pzset = function () { pcur = Math.round(ptrack.scrollLeft / Math.max(1, ptrack.clientWidth)); $('.pz-n', pz).textContent = (pcur + 1) + ' / ' + pslides.length; $('.prev', pz).disabled = pcur === 0; $('.next', pz).disabled = pcur === pslides.length - 1; };
+      var pzgo = function (k) { ptrack.scrollTo({ left: Math.max(0, Math.min(pslides.length - 1, k)) * ptrack.clientWidth, behavior: 'smooth' }); };
+      var pzoff = function () { pz.hidden = true; document.body.style.overflow = ''; };
+      ptrack.addEventListener('scroll', pzset, { passive: true });
+      $$('.pz-slide', pz).forEach(function (x) { x.addEventListener('click', pzoff); });
+      $('.pz-x', pz).addEventListener('click', pzoff);
+      $('.prev', pz).addEventListener('click', function () { pzgo(pcur - 1); });
+      $('.next', pz).addEventListener('click', function () { pzgo(pcur + 1); });
+      document.addEventListener('keydown', function (e) { if (pz.hidden) return; if (e.key === 'Escape') pzoff(); else if (e.key === 'ArrowRight') pzgo(pcur + 1); else if (e.key === 'ArrowLeft') pzgo(pcur - 1); });
+      pslides.forEach(function (sl, k) {
+        sl.classList.add('zoomable');
+        sl.addEventListener('click', function () { pz.hidden = false; document.body.style.overflow = 'hidden'; ptrack.scrollLeft = k * ptrack.clientWidth; pzset(); pz.focus({ preventScroll: true }); });
       });
     }
     var ptitle = info ? $('h1', info) : null, pprice = info ? $('.price', info) : null;
