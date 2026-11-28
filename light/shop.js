@@ -5,6 +5,27 @@
 (function () {
   var q = new URLSearchParams(location.search), page = location.pathname.split('/').pop() || 'home.html';
   var wide = window.matchMedia('(min-width: 900px)');
+
+  /* ---------- «Назад» (28.11.2026, план навігації docs/PLAN-ia.md): прийшли з іншої сторінки TRAD — повертаємо туди ж
+     (каталог із фільтрами, обране, чат); відкрили з посилання — веде, куди вказує стрілка («батько»). Номер запису — history.state.tradIdx ---------- */
+  try {
+    var hs = history.state || {}, navLast = +(sessionStorage.getItem('trad:navIdx') || -1), navIdx;
+    if (typeof hs.tradIdx === 'number') navIdx = hs.tradIdx;
+    else {
+      var fromUs = false;
+      try { fromUs = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (location.protocol === 'file:') fromUs = navLast >= 0 && !!document.referrer;
+      navIdx = fromUs && navLast >= 0 ? navLast + 1 : 0;
+      history.replaceState(Object.assign({}, hs, { tradIdx: navIdx }), '');
+    }
+    sessionStorage.setItem('trad:navIdx', String(navIdx));
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[aria-label="Назад"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if ((history.state && history.state.tradIdx) > 0) { e.preventDefault(); e.stopImmediatePropagation(); history.back(); }
+    }, true);
+  } catch (e) {}
+
   var CATS = [
     ['Жіночий одяг', 'women', 'cat-women.jpg', ['Куртки й пальта', 'Джинси', 'Худі та світшоти', 'Футболки', 'Сукні'], 'Жіноче'],
     ['Чоловічий одяг', 'men', 'cat-men.jpg', ['Куртки й пальта', 'Джинси', 'Худі та світшоти', 'Футболки'], 'Чоловіче'],
@@ -687,7 +708,7 @@
         + '<p class="callnote"><i data-lucide="shield-alert"></i>Не переказуйте передоплату й не називайте коди з SMS.</p></div></section>');
       document.body.appendChild(csh);
       pb.addEventListener('click', function () {
-        if (q.get('guest') === '1') { location.href = 'login.html?next=product'; return; }
+        if (q.get('guest') === '1') { location.href = 'login.html?next=product.html'; return; }
         if (typeof window.openSheet === 'function') window.openSheet('callsh');
       });
       $('.x', csh).addEventListener('click', function () { if (typeof window.closeSheet === 'function') window.closeSheet(); });
@@ -973,13 +994,13 @@
       if (acts && !$('#prrow')) {
         var pr = el('<a class="lrow" id="prrow" href="promote.html?item=jeans"><i data-lucide="arrow-up"></i><span class="t">Просунути</span></a>');
         acts.insertBefore(pr, acts.firstChild);
-        var ai = el('<a class="lrow" id="airow" href="studio.html?item=jeans"><i data-lucide="sparkles"></i><span class="t">Відкрити в AI-студії</span></a>');
+        var ai = el('<a class="lrow" id="airow" href="ai-studio.html?item=jeans"><i data-lucide="sparkles"></i><span class="t">AI-студія: реклама й оформлення</span></a>');
         pr.after(ai);
         $$('.mrow .more').forEach(function (b) {
           b.addEventListener('click', function () {
             var r = b.closest('.mrow'), act = !!r.closest('[data-panel="active"]'), key = KEY(r), off = !!$('.rsv', r);
             pr.hidden = ai.hidden = !act || !key; pr.style.display = ai.style.display = pr.hidden ? 'none' : '';
-            if (key) { pr.setAttribute('href', 'promote.html?item=' + key); ai.setAttribute('href', 'studio.html?item=' + key); }
+            if (key) { pr.setAttribute('href', 'promote.html?item=' + key); ai.setAttribute('href', 'ai-studio.html?item=' + key); }
             pr.classList.toggle('pm-off', off);
             if (off) { pr.setAttribute('aria-disabled', 'true'); pr.setAttribute('tabindex', '-1'); } else { pr.removeAttribute('aria-disabled'); pr.removeAttribute('tabindex'); }
             $('.t', pr).innerHTML = off ? 'Просунути<small>Просування недоступне під час бронювання</small>' : 'Просунути';
@@ -1139,6 +1160,16 @@
       var picked = q.get('city');
       if (picked) $$('a.rowbtn[href^="city.html"] span').forEach(function (s) { s.textContent = picked; });
     }
+    /* місто для пошуку: вибір повертає туди, звідки прийшли (каталог із фільтрами), а не завжди на головну */
+    if (page === 'city.html' && q.get('for') !== 'me') {
+      var cref = '';
+      try { var ru = document.referrer ? new URL(document.referrer) : null; if (ru && ru.origin === location.origin && !/city\.html$/.test(ru.pathname)) cref = ru.pathname.split('/').pop() + ru.search; } catch (e) {}
+      if (cref) {
+        var withCity = function (u, c) { u = u.replace(/([?&])city=[^&]*&?/, '$1').replace(/[?&]$/, ''); return c ? u + (u.indexOf('?') >= 0 ? '&' : '?') + 'city=' + encodeURIComponent(c) : u; };
+        $$('[data-city]').forEach(function (a) { var t = $('.t', a); a.setAttribute('href', withCity(cref, t ? t.textContent : '')); });
+        var callA = $('[data-all]'); if (callA) callA.setAttribute('href', withCity(cref, ''));
+      }
+    }
     if (page === 'city.html' && q.get('for') === 'me') {
       var bk = q.get('back') || 'profile.html', all = $('[data-all]');
       if (all) { all.hidden = true; all.style.display = 'none'; }
@@ -1199,5 +1230,25 @@
       }
     }
   })();
+  /* ---------- «Мої оголошення» → «Дії»: «Зняти з продажу» й «Видалити» справді прибирають рядок (раніше — лише плашка) ---------- */
+  if (page === 'my.html') {
+    var actRow = null;
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mrow .more'); if (b) actRow = b.closest('.mrow'); }, true);
+    var tabNum = function (t, d) { var n = document.querySelector('.tline [data-tab="' + t + '"] .num'); if (n) n.textContent = String(Math.max(0, (+n.textContent || 0) + d)); };
+    [['Зняти з продажу', 'off'], ['Видалити', '']].forEach(function (p) {
+      [].forEach.call(document.querySelectorAll('.sheet .lrow'), function (b) {
+        var t = b.querySelector('.t'); if (!t || t.textContent.trim() !== p[0]) return;
+        b.addEventListener('click', function () {
+          var r = actRow; if (!r) return; var pan = r.closest('[data-panel]'), from = pan ? pan.getAttribute('data-panel') : 'active';
+          r.style.transition = 'opacity .25s, transform .25s'; r.style.opacity = '0'; r.style.transform = 'translateX(12px)';
+          setTimeout(function () {
+            var to = p[1] && document.querySelector('[data-panel="' + p[1] + '"]');
+            if (to) { r.style.opacity = ''; r.style.transform = ''; var em = to.querySelector('.empty'); if (em) em.hidden = true; to.prepend(r); tabNum(p[1], 1); } else r.remove();
+            tabNum(from, -1);
+          }, 260);
+        });
+      });
+    });
+  }
   icons();
 })();
