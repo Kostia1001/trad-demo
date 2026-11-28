@@ -1090,7 +1090,9 @@ body.embedded .dtop .r1 { padding-left: 16px; }
 .pzoom .pz-n { right: auto; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); }
 .zoomable { cursor: zoom-in; }
 @media (min-width: 900px) {
-  .pzoom .garrow { display: grid; opacity: 1; }
+  .pzoom .garrow { display: grid; opacity: 1; background: oklch(1 0 0 / 0.14); }
+  .pzoom .garrow:hover { background: oklch(1 0 0 / 0.26); }
+  .pzoom .pz-x { top: 16px; right: 16px; }
   .pzoom .garrow.prev { left: 20px; }
   .pzoom .garrow.next { right: 20px; }
   .pzoom .garrow:disabled { visibility: hidden; }

@@ -10,7 +10,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11290023">
+<link rel="stylesheet" href="style.css?v=11290052">
+<style>
+/* показ: платні AI-фони й «Студія Pro» */
+.hb-pick { display: flex; gap: 10px; align-items: stretch; }
+.hb-pick .hb-sel { flex: 1; min-width: 0; }
+.sp-bal { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 16px; background: var(--card, #FFFEFC); box-shadow: 0 0 0 1px var(--line); font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; transition: box-shadow 0.18s var(--ease); }
+.sp-bal svg { width: 16px; height: 16px; color: var(--hot-deep); }
+@media (hover: hover) { .sp-bal:hover { box-shadow: 0 0 0 1px var(--text-2); } }
+/* на телефоні лічильник — у верхньому рядку поруч із «AI-студія», щоб назва речі в полі не обрізалась */
+.bar .sp-bal { margin-left: auto; height: 40px; padding: 0 14px; border-radius: 999px; }
+@media (min-width: 900px) { .bar .sp-bal { display: none; } }
+@media (max-width: 899px) { .hb-pick .sp-bal { display: none; } }
+.tk-aig .tk-aiadd .tk-aim { display: grid; place-items: center; }
+.tk-aig .tk-aiadd .tk-aim::after { content: none; }
+.tk-aig .tk-aiadd .tk-aim svg { width: 28px; height: 28px; color: var(--hot-deep); }
+.tk-aig button.tk-aiadd:not(.is-ready) .tk-ain { white-space: normal; line-height: 1.3; color: var(--text); font-weight: 600; }
+.tk-aig .tk-aiadd .sp-pr { display: block; padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--hot-deep); }
+@media (hover: hover) { .tk-aig .tk-aiadd:hover { box-shadow: 0 0 0 1px var(--text-2); } }
+.tk-aig button[hidden] { display: none; }
+.sp-pro { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 16px; border-radius: 16px; background: var(--card, #FFFEFC); box-shadow: 0 0 0 1px var(--line); color: var(--text); }
+.sp-pro .sp-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--s1); color: var(--hot-deep); }
+.sp-pro .sp-ic svg { width: 22px; height: 22px; }
+.sp-pro b { display: block; font: 700 16px/1.25 var(--display); }
+.sp-pro small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+@media (max-width: 899px) { .sp-pro { grid-template-columns: auto minmax(0, 1fr); margin-top: 20px; } .sp-pro .btn { grid-column: 1 / -1; width: 100%; } }
+.sp-best { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--hot); color: var(--on-hot); font-size: 11px; font-weight: 700; font-style: normal; line-height: 1.5; vertical-align: 2px; }
+.pm-pr small { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); text-align: right; }
+.sp-list { display: grid; gap: 14px; margin: 4px 0 0; padding: 0; list-style: none; }
+.sp-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 15px; line-height: 1.45; }
+.sp-list svg { width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: var(--s1); color: var(--hot-deep); }
+.sp-note { margin-top: 18px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+#sp-buy .sheet-body, #sp-prosh .sheet-body { padding-bottom: 8px; }
+</style>
 </head>
 <!-- AI-студія — окремий розділ кабінету (рішення власника 23.11.2026). З 26.11.2026 — варіант «через задачу продавця», обрав власник (рисунок Codex menu/codex/studio3/studio3-3.png, схема — Photoroom). Поле «Оголошення» → три задачі: «Поділитися в соцмережах», «Знизити ціну й нагадати», «Оформити оголошення» (картка обирає задачу й відкриває вікно, де AI вже все підготував) → інструменти задачі → «Усі інструменти» (14, за розділами) → «Мої матеріали». Річ не перемальовується. Назви й тексти — Codex (critique/codex/studio3-copy.txt). Стилі — tools/studio.css, блок «AI-студія v3». ?item=bag|hoodie, ?video=making&item=bag -->
 <body class="acctpage wide has-bar keepbar">
@@ -32,7 +64,7 @@
   </form>
 </header>
 
-<div class="bar" style="padding-left:6px"><a class="x" href="profile.html" aria-label="Назад"><i data-lucide="arrow-left"></i></a><div class="bt"><nav class="sd-crumbs" aria-label="Шлях"><a href="profile.html">Профіль</a><i data-lucide="chevron-right"></i><span>AI-студія</span></nav><h1>AI-студія</h1></div></div>
+<div class="bar" style="padding-left:6px"><a class="x" href="profile.html" aria-label="Назад"><i data-lucide="arrow-left"></i></a><div class="bt"><nav class="sd-crumbs" aria-label="Шлях"><a href="profile.html">Профіль</a><i data-lucide="chevron-right"></i><span>AI-студія</span></nav><h1>AI-студія</h1></div><button class="sp-bal" type="button" aria-label="Купити фони"><i data-lucide="sparkles"></i><span>Фони в запасі · 0</span></button></div>
 <aside class="acct" aria-label="Кабінет"><div class="me"><span class="ava"><img src="assets/avatar.jpg" alt=""></span><span><b>Олена</b><small>Одеса</small></span></div><nav><a href="profile.html"><i data-lucide="user"></i>Профіль</a><a href="my.html"><i data-lucide="layout-list"></i>Мої оголошення</a><a href="notifications.html"><i data-lucide="bell"></i>Сповіщення</a><hr><a href="contacts.html"><i data-lucide="send"></i>Способи зв’язку</a><a href="security.html"><i data-lucide="shield-check"></i>Вхід і безпека</a><hr><a href="help.html"><i data-lucide="circle-help"></i>Допомога</a><a href="login.html"><i data-lucide="log-out"></i>Вийти</a></nav></aside>
 
 <main class="page ahp" id="ahp">
@@ -40,6 +72,7 @@
     <button class="hb-sel" type="button" id="hb-sel" aria-haspopup="listbox" aria-expanded="false" aria-controls="hb-list">
       <span class="hb-lab">Оголошення</span><img id="hb-simg" src="assets/jeans-1.jpg" alt=""><b id="hb-sname">Джинси Levi’s 501</b><i data-lucide="chevron-down"></i>
     </button>
+    <button class="sp-bal" type="button" id="sp-bal" aria-label="Купити фони"><i data-lucide="sparkles"></i><span>Фони в запасі · 0</span></button>
     <div class="hb-list" id="hb-list" role="listbox" aria-label="Оголошення" hidden>
       <button class="hb-opt" type="button" role="option" aria-selected="true" data-item="jeans"><img src="assets/jeans-1.jpg" alt=""><span><b>Джинси Levi’s 501</b><small class="num">900&nbsp;грн</small></span></button>
       <button class="hb-opt" type="button" role="option" aria-selected="false" data-item="bag"><img src="assets/bag-w.jpg" alt=""><span><b>Сумка шкіряна</b><small class="num">1&nbsp;100&nbsp;грн</small></span></button>
@@ -64,6 +97,11 @@
     <div class="tk-tools" id="tk-tools" role="group" aria-label="Інструменти задачі"></div>
     <button class="tk-all" type="button" id="tk-all" aria-expanded="false" aria-controls="tk-full">Усі інструменти<i data-lucide="chevron-down"></i></button>
     <div class="tk-full" id="tk-full" hidden></div>
+  </section>
+  <section class="sp-pro" id="sp-pro" aria-label="Студія Pro">
+    <span class="sp-ic"><i data-lucide="gem"></i></span>
+    <span class="sp-tx"><b>Студія Pro</b><small id="sp-prot">16 фонів, оформлення оголошень разом і вітрина з банером.</small></span>
+    <button class="btn ghost" type="button" id="sp-more">Дізнатися більше</button>
   </section>
   <section class="hb-sec" aria-labelledby="hb-h4">
     <h2 class="hb-h" id="hb-h4">Мої матеріали</h2>
@@ -179,6 +217,45 @@
 
 <div class="scrim"></div>
 
+<section class="sheet sx-sheet" id="sp-buy" role="dialog" aria-modal="true" aria-labelledby="sp-buyh">
+  <div class="sheet-head"><h2 id="sp-buyh">Купити фони</h2><button class="x" type="button" data-close aria-label="Закрити"><i data-lucide="x"></i></button></div>
+  <div class="sheet-body">
+    <fieldset class="pm-opts" aria-label="Скільки фонів">
+      <label class="pm-opt"><input type="radio" name="spk" value="one"><span class="pm-rd"></span><span class="pm-tx"><b>1 фон</b><small>Для цієї речі</small></span><span class="pm-pr num">9&nbsp;грн</span></label>
+      <label class="pm-opt is-sel"><input type="radio" name="spk" value="five" checked><span class="pm-rd"></span><span class="pm-tx"><b>5 фонів<em class="sp-best">Вигідніше за фон</em></b><small>Для будь-яких речей, без строку дії</small></span><span class="pm-pr num">29&nbsp;грн</span></label>
+      <label class="pm-opt"><input type="radio" name="spk" value="pro"><span class="pm-rd"></span><span class="pm-tx"><b>Студія Pro</b><small>16 фонів на 30 днів для будь-яких речей, оформлення оголошень разом і вітрина з банером</small></span><span class="pm-pr num">99&nbsp;грн<small>за 30 днів</small></span></label>
+    </fieldset>
+  </div>
+  <div class="sheet-foot"><button class="btn primary wide" type="button" id="sp-next">Перейти до оплати · 29&nbsp;грн</button></div>
+</section>
+<section class="sheet sx-sheet" id="sp-prosh" role="dialog" aria-modal="true" aria-labelledby="sp-proh">
+  <div class="sheet-head"><h2 id="sp-proh">Студія Pro</h2><button class="x" type="button" data-close aria-label="Закрити"><i data-lucide="x"></i></button></div>
+  <div class="sheet-body">
+    <ul class="sp-list">
+      <li><i data-lucide="sparkles"></i><span>16 фонів для ваших речей</span></li>
+      <li><i data-lucide="layers"></i><span>Оформлення кількох оголошень разом — один фон, однакове світло й різкість для всіх фото</span></li>
+      <li><i data-lucide="store"></i><span>Вітрина продавця з банером</span></li>
+    </ul>
+    <p class="sp-note">Діє 30 днів. Оплата разова, без автопродовження.</p>
+  </div>
+  <div class="sheet-foot"><button class="btn primary wide" type="button" id="sp-progo">Перейти до оплати · 99&nbsp;грн</button></div>
+</section>
+<section class="sheet sx-sheet py" id="sp-pay" role="dialog" aria-modal="true" aria-labelledby="sp-payh">
+  <div class="sheet-head"><h2 id="sp-payh">Оплата</h2><button class="x" type="button" data-close aria-label="Закрити оплату"><i data-lucide="x"></i></button></div>
+  <div class="sheet-body py-body">
+    <div class="py-order"><img id="sp-oimg" src="assets/jeans-1.jpg" alt=""><span class="py-ot"><b id="sp-osvc">5 фонів</b><small id="sp-onm">Для будь-яких речей, без строку дії</small></span><span class="py-sum num" id="sp-osum">29&nbsp;грн</span></div>
+    <p class="py-rc">Квитанцію надішлемо на o•••a@gmail.com</p>
+    <button class="py-wal apple" type="button" id="sp-wal" aria-label="Сплатити через Apple Pay"></button>
+    <div class="py-or"><span>або карткою</span></div>
+    <div class="py-saved" role="radiogroup" aria-label="Картка">
+      <label class="py-card is-sel"><input type="radio" name="spcard" value="saved" checked><span class="pm-rd"></span><span>Mastercard •• 4421</span></label>
+    </div>
+  </div>
+  <div class="sheet-foot py-foot">
+    <div class="pr-pay py-pay"><button class="btn primary wide" type="button" id="sp-go"><span class="pr-lbl" id="sp-lbl">Сплатити 29&nbsp;грн</span><span class="pr-ld" aria-hidden="true"><i></i>Опрацьовуємо платіж…</span></button></div>
+    <p class="py-legal">Натискаючи «Сплатити», ви приймаєте <a href="rules.html#paid">публічну оферту</a>. <a href="rules.html#paid">Умови повернення коштів</a></p>
+  </div>
+</section>
 <div class="toast" id="toast" role="status"></div>
 <script src="assets/icons/lucide.min.js"></script>
 <script>
@@ -579,6 +656,83 @@
   }
 })();
 </script>
-<script src="shop.js?v=11290023"></script>
+<script src="shop.js?v=11290052"></script>
+<script>
+/* показ: на річ 1 AI-фон безкоштовно, далі — з запасу фонів або оплатою; «Студія Pro» на 30 днів */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Pay</span>';
+  var PRICE = { one: 9, five: 29, pro: 99 }, GIVE = { one: 1, five: 5, pro: 16 };
+  var SVC = { one: ['1 фон', 'Для цієї речі'], five: ['5 фонів', 'Для будь-яких речей'], pro: ['Студія Pro', '30 днів, без автопродовження'] };
+  var bal = 0, shown = {}, pro = false, kind = 'five', back = '', fromAdd = false, busy = false;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var grid = document.querySelector('#tk-share .tk-aig'), tiles = [].slice.call(grid.querySelectorAll('[data-ai]'));
+  var add = document.createElement('button'); add.type = 'button'; add.className = 'tk-aiadd'; add.id = 'sp-add';
+  add.innerHTML = '<span class="tk-aim"><i data-lucide="sparkles"></i></span><span class="tk-ain"></span><span class="sp-pr num"></span>';
+  grid.appendChild(add); lucide.createIcons();
+  $('sp-wal').innerHTML = APPLE;
+  function money(v) { return v + '\u00a0грн'; }
+  function item() { return $('hb-sname').textContent; }
+  function n() { return shown[item()] || 1; }
+  function close() { var sc = document.querySelector('.scrim'); if (sc) sc.click(); }
+  function hint() {
+    var h = $('tk-aih').lastElementChild, t;
+    if (!tiles[0].classList.contains('is-ready')) t = 'AI малює безкоштовний фон для цієї речі…';
+    else t = n() > 1 ? 'Новий фон готовий.' + (bal ? ' У запасі ще ' + bal + '.' : '') : 'Безкоштовний фон для цієї речі готовий. Річ — із вашого фото.';
+    if (h.textContent !== t) h.textContent = t;
+  }
+  function paint() {
+    tiles.forEach(function (t, k) { if (!t.classList.contains('sp-drawing')) t.hidden = k >= n(); });
+    add.hidden = n() >= tiles.length;
+    add.querySelector('.tk-ain').textContent = bal ? 'Створити фон' : 'Створити ще один фон';
+    add.querySelector('.sp-pr').textContent = bal ? 'У запасі · ' + bal : money(PRICE.one);
+    [].forEach.call(document.querySelectorAll('.sp-bal'), function (x) { x.lastElementChild.textContent = 'Фони в запасі · ' + bal; });
+    if (pro) { $('sp-prot').textContent = 'Діє до 29 грудня · фони в запасі — ' + bal; $('sp-more').hidden = true; }
+    hint();
+  }
+  new MutationObserver(hint).observe($('tk-aih'), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(paint).observe(tiles[0], { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(paint).observe($('hb-sname'), { childList: true, characterData: true, subtree: true });
+  function useOne() {
+    var k = n(); if (k >= tiles.length || !bal) return;
+    bal--; shown[item()] = k + 1;
+    var t = tiles[k], name = t.querySelector('.tk-ain').textContent, wasReady = t.classList.contains('is-ready');
+    t.classList.add('sp-drawing'); t.hidden = false; t.classList.remove('is-ready'); t.disabled = true; t.querySelector('.tk-ain').textContent = 'AI малює…';
+    paint();
+    setTimeout(function () {
+      t.classList.remove('sp-drawing'); t.disabled = false; t.querySelector('.tk-ain').textContent = name;
+      if (wasReady) { t.classList.add('is-ready'); t.click(); }
+      paint();
+    }, still ? 0 : 2600);
+  }
+  function choose(k) {
+    kind = k;
+    [].forEach.call(document.querySelectorAll('#sp-buy .pm-opt'), function (o) { var on = o.querySelector('input').value === k; o.classList.toggle('is-sel', on); o.querySelector('input').checked = on; });
+    $('sp-next').textContent = 'Перейти до оплати · ' + money(PRICE[k]);
+  }
+  function openBuy(k, from) { back = from; choose(k); openSheet('sp-buy'); }
+  function openPay(k) {
+    kind = k; $('sp-oimg').src = $('hb-simg').getAttribute('src');
+    $('sp-osvc').textContent = SVC[k][0]; $('sp-onm').textContent = SVC[k][1]; $('sp-osum').textContent = money(PRICE[k]); $('sp-lbl').textContent = 'Сплатити ' + money(PRICE[k]);
+    openSheet('sp-pay');
+  }
+  function paid() {
+    bal += GIVE[kind]; if (kind === 'pro') pro = true;
+    var go = $('sp-go'); busy = false; go.classList.remove('pr-loading');
+    if (back) { openSheet(back); if (fromAdd) useOne(); } else close();
+    fromAdd = false; paint();
+    var el = $('toast'); el.textContent = 'Оплату отримано. Можна створювати фони.'; el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 2400);
+  }
+  function pay() { if (busy) return; busy = true; $('sp-go').classList.add('pr-loading'); setTimeout(paid, still ? 300 : 1400); }
+  add.addEventListener('click', function () { if (bal) useOne(); else { fromAdd = true; openBuy('one', 'tk-share'); } });
+  [].forEach.call(document.querySelectorAll('.sp-bal'), function (x) { x.addEventListener('click', function () { fromAdd = false; openBuy('five', ''); }); });
+  [].forEach.call(document.querySelectorAll('#sp-buy input[name=spk]'), function (r) { r.addEventListener('change', function () { choose(r.value); }); });
+  $('sp-next').addEventListener('click', function () { openPay(kind); });
+  $('sp-more').addEventListener('click', function () { back = ''; fromAdd = false; openSheet('sp-prosh'); });
+  $('sp-progo').addEventListener('click', function () { openPay('pro'); });
+  $('sp-go').addEventListener('click', pay); $('sp-wal').addEventListener('click', pay);
+  paint();
+})();
+</script>
 </body>
 </html>
