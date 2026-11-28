@@ -940,6 +940,7 @@ body.embedded .dtop .r1 { padding-left: 16px; }
 .donelinks a { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-radius: 18px; background: var(--s1); font-size: 16px; font-weight: 500; transition: background 0.2s var(--ease); }
 .donelinks a:hover { background: var(--s2); }
 .donelinks a span { flex: 1; }
+.donelinks a small { font-size: 14px; color: var(--text-2); white-space: nowrap; }
 .donelinks svg { width: 20px; height: 20px; color: var(--text-2); }
 
 /* ---------- Навігація й полки вітрини ---------- */
